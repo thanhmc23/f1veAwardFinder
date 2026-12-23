@@ -1,0 +1,15 @@
+# Raw source spreadsheets (keep local)
+*.xlsx
+*.xls
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

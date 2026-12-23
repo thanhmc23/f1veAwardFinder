@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>F1VE Award 2026 — Tra cứu &amp; Lọc Kết quả</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">F1VE Award <span>2026</span></h1>
+          <p class="brand-sub" id="header-meta">Vòng 2 • Bình chọn chính thức — 243 phiếu • 1.466 lượt bầu</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="quick-search-wrap">
+          <label for="global-search" class="visually-hidden">Tìm nhanh tay đua, đội đua, chặng đua hoặc người bầu</label>
+          <input id="global-search" type="search" class="search-input" placeholder="Tìm nhanh (VD: Antonelli, Ferrari, Quang)..." autocomplete="off">
+        </div>
+        <button id="theme-toggle" type="button" class="btn-icon" aria-label="Đổi giao diện sáng/tối">
+          <span class="theme-opt theme-opt-dark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="visually-hidden">Chuyển sang giao diện tối</span>
+          </span>
+          <span class="theme-opt theme-opt-light">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span class="visually-hidden">Chuyển sang giao diện sáng</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-band">
+      <div class="container">
+        <div class="tablist scroller" role="tablist" aria-label="Các mục tra cứu kết quả F1VE Award 2026">
+          <button type="button" role="tab" id="tab-overview" aria-selected="true" tabindex="0" data-panel="panel-overview">
+            Tổng quan &amp; Podium
+          </button>
+          <button type="button" role="tab" id="tab-class" aria-selected="false" tabindex="-1" data-panel="panel-class">
+            Bảng xếp hạng (167 đề cử)
+          </button>
+          <button type="button" role="tab" id="tab-ballots" aria-selected="false" tabindex="-1" data-panel="panel-ballots">
+            Tra cứu Phiếu bầu (243)
+          </button>
+          <button type="button" role="tab" id="tab-crosstab" aria-selected="false" tabindex="-1" data-panel="panel-crosstab">
+            Đối chiếu &amp; Tương quan
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-wrap">
+    <!-- Live region for sort/filter status announcements -->
+    <div id="live-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+      <div class="panel-inner">
+        <section class="kpi-grid" aria-label="Chỉ số tổng hợp">
+          <article class="kpi-card accent-red">
+            <span class="kpi-label">Phiếu hợp lệ</span>
+            <strong class="kpi-value" id="kpi-ballots">243</strong>
+            <span class="kpi-note">0 trùng User ID • 0 phiếu rỗng</span>
+          </article>
+          <article class="kpi-card accent-orange">
+            <span class="kpi-label">Tổng lượt bầu</span>
+            <strong class="kpi-value" id="kpi-votes">1.466</strong>
+            <span class="kpi-note" id="kpi-fill-rate">Điền ma trận 37,7% • TB 6,03 HM</span>
+          </article>
+          <article class="kpi-card accent-teal">
+            <span class="kpi-label">Hạng mục / Đề cử</span>
+            <strong class="kpi-value" id="kpi-cats">16 / 167</strong>
+            <span class="kpi-note">Đối chiếu chéo khớp 100%</span>
+          </article>
+          <article class="kpi-card accent-gold">
+            <span class="kpi-label">Khung bình chọn</span>
+            <strong class="kpi-value" id="kpi-hours">129,3h</strong>
+            <span class="kpi-note">16/12 20:51 → 22/12 06:09</span>
+          </article>
+        </section>
+
+        <section class="card chart-section" aria-labelledby="ov-chart-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="ov-chart-heading">Tỷ lệ tham gia theo 16 hạng mục</h2>
+              <p class="muted-sm">Nhấp vào một cột để mở bảng xếp hạng đầy đủ của hạng mục đó.</p>
+            </div>
+            <span class="pill" id="ov-avg-pill">Trung bình: 37,7%</span>
+          </div>
+          <div id="overview-chart" class="svg-chart-wrap" aria-label="Biểu đồ tỷ lệ tham gia theo hạng mục"></div>
+        </section>
+
+        <section aria-labelledby="podium-heading">
+          <div class="section-toolbar">
+            <div>
+              <h2 id="podium-heading">Bảng Vàng 16 Quán quân</h2>
+              <p class="muted-sm" id="podium-count">Hiển thị 16 / 16 hạng mục</p>
+            </div>
+            <div class="chip-row" role="group" aria-label="Lọc nhóm hạng mục">
+              <button type="button" class="chip active" data-ov-filter="all">Tất cả (16)</button>
+              <button type="button" class="chip" data-ov-filter="drivers">Tay đua (3)</button>
+              <button type="button" class="chip" data-ov-filter="teams_races">Đội &amp; Chặng (4)</button>
+              <button type="button" class="chip" data-ov-filter="moments">Khoảnh khắc (4)</button>
+              <button type="button" class="chip" data-ov-filter="tech_community">Kỹ thuật &amp; CĐ (5)</button>
+              <button type="button" class="chip" data-ov-filter="majority">Đa số ≥50%</button>
+              <button type="button" class="chip" data-ov-filter="close">Sát nút (&lt;15pp)</button>
+            </div>
+          </div>
+          <div id="podium-grid" class="podium-grid"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: FINAL CLASSIFICATION ==================== -->
+    <div role="tabpanel" id="panel-class" aria-labelledby="tab-class" hidden="until-found">
+      <div class="panel-inner">
+        <section class="filter-panel card" aria-label="Bộ lọc bảng xếp hạng">
+          <div class="filter-grid">
+            <div class="field">
+              <label for="cls-category">Hạng mục</label>
+              <select id="cls-category"></select>
+            </div>
+            <div class="field">
+              <label for="cls-group">Nhóm</label>
+              <select id="cls-group">
+                <option value="all">Tất cả nhóm</option>
+                <option value="drivers">Nhóm Tay đua</option>
+                <option value="teams_races">Đội đua &amp; Chặng đua</option>
+                <option value="moments">Khoảnh khắc đường đua</option>
+                <option value="tech_community">Kỹ thuật, Drama &amp; Cộng đồng</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="cls-search">Tìm đề cử (hỗ trợ không dấu)</label>
+              <input id="cls-search" type="search" placeholder="VD: Verstappen, Monza, luật cà chua, Vịt Vàng...">
+            </div>
+            <div class="field field-sm">
+              <label for="cls-min-votes">Phiếu tối thiểu</label>
+              <input id="cls-min-votes" type="number" min="1" max="109" value="1">
+            </div>
+          </div>
+
+          <div class="filter-footer">
+            <div class="toggle-group">
+              <label class="check-label">
+                <input type="checkbox" id="cls-tie-only">
+                <span>Chỉ hiện mục đồng hạng (<code>=</code>)</span>
+              </label>
+              <label class="check-label">
+                <input type="checkbox" id="cls-excl-self">
+                <span>Trừ 7 phiếu tự bầu Admin/Mod (tính lại hạng &amp; %)</span>
+              </label>
+            </div>
+            <div class="action-group">
+              <button type="button" id="cls-reset" class="btn-secondary">Đặt lại</button>
+              <button type="button" id="cls-export" class="btn-primary">Xuất CSV</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="cls-single-summary" class="card single-cat-card" hidden></section>
+
+        <section class="card table-card">
+          <div class="card-head">
+            <div>
+              <h2 id="cls-table-caption">Bảng Xếp hạng Đầy đủ (Final Classification)</h2>
+              <p class="muted-sm" id="cls-result-count">Đang tải dữ liệu...</p>
+            </div>
+            <span class="muted-sm">Nhấp một dòng để xem ai đã bầu lựa chọn đó →</span>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="cls-table-caption" class="table-wrapper">
+            <table id="cls-table" class="data-table sortable">
+              <caption class="visually-hidden">Bảng xếp hạng đầy đủ các đề cử F1VE Award 2026</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="number" class="col-pos">
+                    <button type="button" commandfor="cls-table" command="--sort" aria-description="Sortable">POS <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="text" class="col-cat">
+                    <button type="button" commandfor="cls-table" command="--sort" aria-description="Sortable">Hạng mục <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="text" class="col-choice">
+                    <button type="button" commandfor="cls-table" command="--sort" aria-description="Sortable">Đề cử / Lựa chọn <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" class="col-bar">Biểu đồ</th>
+                  <th scope="col" data-type="number" class="col-num">
+                    <button type="button" commandfor="cls-table" command="--sort" aria-description="Sortable">Phiếu <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="number" class="col-num">
+                    <button type="button" commandfor="cls-table" command="--sort" aria-description="Sortable">Tỷ lệ <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="number" class="col-num">
+                    <button type="button" commandfor="cls-table" command="--sort" aria-description="Sortable">GAP (P1) <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="number" class="col-num">
+                    <button type="button" commandfor="cls-table" command="--sort" aria-description="Sortable">INT <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" class="col-act">Cử tri</th>
+                </tr>
+              </thead>
+              <tbody id="cls-tbody"></tbody>
+            </table>
+          </div>
+          <div id="cls-empty" class="empty-state" hidden>Không tìm thấy đề cử nào khớp bộ lọc hiện tại.</div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: BALLOT EXPLORER ==================== -->
+    <div role="tabpanel" id="panel-ballots" aria-labelledby="tab-ballots" hidden="until-found">
+      <div class="panel-inner">
+        <section class="filter-panel card" aria-label="Bộ lọc phiếu bầu">
+          <div class="filter-grid">
+            <div class="field field-wide">
+              <label for="bal-search">Tìm tên hiển thị, User ID hoặc nội dung bầu</label>
+              <input id="bal-search" type="search" placeholder="VD: Quang, leon, Antonelli, 156646...">
+            </div>
+            <div class="field">
+              <label for="bal-tier">Tầng gắn kết</label>
+              <select id="bal-tier">
+                <option value="all">Tất cả (243 phiếu)</option>
+                <option value="only1">Chỉ bầu 1 hạng mục (62)</option>
+                <option value="casual">Phổ thông: 1–3 HM (125)</option>
+                <option value="mid">Trung bình: 4–11 HM (62)</option>
+                <option value="core">Cốt lõi: 12–16 HM (56)</option>
+                <option value="full16">Đầy đủ 16/16 HM (30)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bal-date">Ngày / Đợt bầu</label>
+              <select id="bal-date">
+                <option value="all">Toàn bộ (16/12–22/12)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bal-flag">Gắn cờ đặc biệt</label>
+              <select id="bal-flag">
+                <option value="all">Tất cả phiếu</option>
+                <option value="self_admin">Có tự bầu Admin/Mod (7)</option>
+                <option value="intersect">Giao cắt Best/Worst/Underrated (6)</option>
+                <option value="dup_name">Tên hiển thị trùng (Quang — 2)</option>
+                <option value="community">Có bầu Admin hoặc BLV (96)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cross-filter-row">
+            <span class="cf-title">Lọc theo lựa chọn cụ thể:</span>
+            <div class="field">
+              <label for="bal-cat-1" class="visually-hidden">Hạng mục lọc 1</label>
+              <select id="bal-cat-1"></select>
+            </div>
+            <div class="field field-wide">
+              <label for="bal-choice-1" class="visually-hidden">Lựa chọn lọc 1</label>
+              <select id="bal-choice-1" disabled>
+                <option value="">— Chọn hạng mục trước —</option>
+              </select>
+            </div>
+            <span class="cf-and">VÀ</span>
+            <div class="field">
+              <label for="bal-cat-2" class="visually-hidden">Hạng mục lọc 2</label>
+              <select id="bal-cat-2"></select>
+            </div>
+            <div class="field field-wide">
+              <label for="bal-choice-2" class="visually-hidden">Lựa chọn lọc 2</label>
+              <select id="bal-choice-2" disabled>
+                <option value="">— Chọn hạng mục trước —</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-footer">
+            <div class="subset-summary" id="bal-subset-summary"></div>
+            <div class="action-group">
+              <button type="button" id="bal-reset" class="btn-secondary">Đặt lại</button>
+              <button type="button" id="bal-export" class="btn-primary">Xuất CSV</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card table-card">
+          <div class="card-head">
+            <div>
+              <h2 id="bal-table-caption">Danh sách Phiếu bầu Chi tiết</h2>
+              <p class="muted-sm" id="bal-result-count">Đang tải dữ liệu...</p>
+            </div>
+            <span class="muted-sm">Nhấp vào phiếu để mở chi tiết 16/16 lựa chọn</span>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="bal-table-caption" class="table-wrapper">
+            <table id="bal-table" class="data-table sortable">
+              <caption class="visually-hidden">Chi tiết 243 phiếu bầu F1VE Award 2026</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="number" class="col-stt">
+                    <button type="button" commandfor="bal-table" command="--sort" aria-description="Sortable">STT <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="text" class="col-voter">
+                    <button type="button" commandfor="bal-table" command="--sort" aria-description="Sortable">Tên hiển thị <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="number" class="col-num">
+                    <button type="button" commandfor="bal-table" command="--sort" aria-description="Sortable">Số HM <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="bal-table" command="--sort" aria-description="Sortable">Driver Of The Year <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="bal-table" command="--sort" aria-description="Sortable">Team of the Year <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="bal-table" command="--sort" aria-description="Sortable">Race Of The Year <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" data-type="text" class="col-time">
+                    <button type="button" commandfor="bal-table" command="--sort" aria-description="Sortable">Cập nhật (GMT+7) <span class="sort-ind" aria-hidden="true"></span></button>
+                  </th>
+                  <th scope="col" class="col-act">Mở</th>
+                </tr>
+              </thead>
+              <tbody id="bal-tbody"></tbody>
+            </table>
+          </div>
+          <div id="bal-empty" class="empty-state" hidden>Không có lá phiếu nào khớp điều kiện lọc.</div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: CROSS-TAB & COHORT ==================== -->
+    <div role="tabpanel" id="panel-crosstab" aria-labelledby="tab-crosstab" hidden="until-found">
+      <div class="panel-inner">
+        <section class="filter-panel card" aria-label="Cấu hình ma trận đối chiếu">
+          <div class="filter-grid">
+            <div class="field field-wide">
+              <label for="ct-row-cat">Hạng mục hàng (Y)</label>
+              <select id="ct-row-cat"></select>
+            </div>
+            <div class="field field-wide">
+              <label for="ct-col-cat">Hạng mục cột (X)</label>
+              <select id="ct-col-cat"></select>
+            </div>
+            <div class="field field-sm">
+              <label for="ct-mode">Hiển thị</label>
+              <select id="ct-mode">
+                <option value="count">Số phiếu</option>
+                <option value="rowpct">% theo hàng</option>
+              </select>
+            </div>
+            <div class="field field-sm">
+              <label for="ct-limit">Số mục Top</label>
+              <select id="ct-limit">
+                <option value="5">Top 5 × 5</option>
+                <option value="7" selected>Top 7 × 7</option>
+                <option value="10">Top 10 × 10</option>
+              </select>
+            </div>
+          </div>
+          <div class="chip-row" style="margin-top: 0.75rem;" role="group" aria-label="Gợi ý cặp đối chiếu thú vị">
+            <button type="button" class="chip" data-ct-preset="Driver Of The Year|Team of the Year">DOTY × Team</button>
+            <button type="button" class="chip" data-ct-preset="Driver Of The Year|Win of the Year">DOTY × Win</button>
+            <button type="button" class="chip" data-ct-preset="Driver Of The Year|Radio of the Year">DOTY × Radio</button>
+            <button type="button" class="chip" data-ct-preset="Driver Of The Year|Underrated Driver of the Year">DOTY × Underrated</button>
+            <button type="button" class="chip" data-ct-preset="Driver Of The Year|Drama/Incident of the Year">DOTY × Drama</button>
+            <button type="button" class="chip" data-ct-preset="Race Of The Year|Most Boring Race Of The Year">Race × Boring</button>
+            <button type="button" class="chip" data-ct-preset="Admin/Mod of the Year|Commentator of the Year">Admin × BLV</button>
+          </div>
+        </section>
+
+        <section class="card table-card">
+          <div class="card-head">
+            <div>
+              <h2 id="ct-caption">Ma trận Đối chiếu Chéo</h2>
+              <p class="muted-sm" id="ct-stats">Đang tính...</p>
+            </div>
+            <span class="muted-sm">Nhấp vào ô số bất kỳ để lọc đúng nhóm cử tri đó</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="ct-caption" class="table-wrapper" id="ct-wrapper"></div>
+        </section>
+
+        <section class="card table-card">
+          <div class="card-head">
+            <div>
+              <h2 id="cohort-caption">So sánh theo Tầng Gắn kết Cử tri</h2>
+              <p class="muted-sm">Xem Top 6 lựa chọn khác biệt thế nào giữa nhóm Phổ thông (1–3 HM), Trung bình (4–11 HM) và Cốt lõi (12–16 HM).</p>
+            </div>
+            <div class="field field-inline">
+              <label for="cohort-cat" class="visually-hidden">Chọn hạng mục so sánh tầng cử tri</label>
+              <select id="cohort-cat"></select>
+            </div>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="cohort-caption" class="table-wrapper" id="cohort-wrapper"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-source">Nguồn: final_season_awards_18_F1VE Award 2026 - Vòng 2_ Bình chọn chính thức (1).xlsx</span>
+      <span>Ứng dụng chạy cục bộ 100% offline • Dữ liệu đối chiếu khớp hoàn toàn</span>
+    </div>
+  </footer>
+
+  <!-- Native Light-Dismiss Ballot Detail Dialog -->
+  <dialog id="ballot-dialog" closedby="any" aria-labelledby="ballot-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <h1 id="ballot-dialog-title" class="dialog-title">Chi tiết phiếu bầu</h1>
+        <p id="ballot-dialog-meta" class="muted-sm"></p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn-icon" aria-label="Đóng chi tiết phiếu bầu" autofocus>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </form>
+    </div>
+    <div id="ballot-dialog-flags" class="flag-row"></div>
+    <div id="ballot-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
